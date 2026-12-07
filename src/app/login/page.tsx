@@ -7,6 +7,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ApiRequestError, apiRequest } from "@/lib/api";
 import { ErrorMessage } from "@/components/Feedback";
+import { PasswordInput } from "@/components/PasswordInput";
 import { roleHomePath } from "@/lib/auth";
 import type { ApiEnvelope, AuthUser } from "@/lib/types";
 
@@ -15,7 +16,6 @@ export default function LoginPage() {
   const shouldReduceMotion = useReducedMotion();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState("");
@@ -210,32 +210,15 @@ export default function LoginPage() {
                   <label className="mb-2 block text-xs font-semibold text-slate-700" htmlFor="password">
                     Password
                   </label>
-                  <div className="relative">
-                    <input
-                      autoComplete="current-password"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 pr-12 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10"
-                      id="password"
-                      onChange={(event) => setPassword(event.target.value)}
-                      placeholder="Enter your password"
-                      required
-                      type={showPassword ? "text" : "password"}
-                      value={password}
-                    />
-                    <button
-                      aria-controls="password"
-                      aria-label={showPassword ? "Hide password" : "Show password"}
-                      aria-pressed={showPassword}
-                      className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 transition hover:text-teal-700"
-                      onClick={() => setShowPassword((visible) => !visible)}
-                      type="button"
-                    >
-                      <svg aria-hidden="true" className="size-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 24 24">
-                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
-                        <circle cx="12" cy="12" r="3" />
-                        {showPassword && <path d="m3 3 18 18" />}
-                      </svg>
-                    </button>
-                  </div>
+                  <PasswordInput
+                    autoComplete="current-password"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10"
+                    id="password"
+                    onChange={(event) => setPassword(event.target.value)}
+                    placeholder="Enter your password"
+                    required
+                    value={password}
+                  />
                 </div>
                 <motion.button
                   className="flex w-full items-center justify-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"

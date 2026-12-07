@@ -127,7 +127,7 @@ export default function PatientWorkspacePage() {
               <label className="block">
                 <span className="mb-1.5 block text-xs font-semibold text-slate-700">Email address</span>
                 <input
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900"
                   readOnly
                   value={profile.email ?? ""}
                 />

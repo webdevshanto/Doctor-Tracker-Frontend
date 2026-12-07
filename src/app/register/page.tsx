@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { ApiRequestError, apiRequest } from "@/lib/api";
 import { AuthPageShell } from "@/components/AuthPageShell";
 import { ErrorMessage } from "@/components/Feedback";
+import { PasswordInput } from "@/components/PasswordInput";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -94,14 +95,13 @@ export default function RegisterPage() {
             </label>
             <label className="block">
               <span className="mb-1.5 block text-xs font-semibold text-slate-700">Password</span>
-              <input
+              <PasswordInput
                 autoComplete="new-password"
                 className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10"
                 maxLength={128}
                 minLength={8}
                 onChange={(event) => setPassword(event.target.value)}
                 required
-                type="password"
                 value={password}
               />
               <span className="mt-1 block text-[11px] text-slate-500">At least 8 characters.</span>

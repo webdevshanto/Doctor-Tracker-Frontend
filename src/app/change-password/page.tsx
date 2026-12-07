@@ -6,6 +6,7 @@ import { ApiRequestError, apiRequest } from "@/lib/api";
 import { roleHomePath } from "@/lib/auth";
 import { AuthPageShell } from "@/components/AuthPageShell";
 import { ErrorMessage } from "@/components/Feedback";
+import { PasswordInput } from "@/components/PasswordInput";
 import type { ApiEnvelope, AuthUser } from "@/lib/types";
 
 export default function ChangePasswordPage() {
@@ -94,38 +95,35 @@ export default function ChangePasswordPage() {
         <form className="mt-6 space-y-4" onSubmit={submitPassword}>
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold text-slate-700">Current password</span>
-            <input
+            <PasswordInput
               autoComplete="current-password"
               className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10"
               onChange={(event) => setCurrentPassword(event.target.value)}
               required
-              type="password"
               value={currentPassword}
             />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold text-slate-700">New password</span>
-            <input
+            <PasswordInput
               autoComplete="new-password"
               className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10"
               maxLength={128}
               minLength={8}
               onChange={(event) => setNewPassword(event.target.value)}
               required
-              type="password"
               value={newPassword}
             />
           </label>
           <label className="block">
             <span className="mb-1.5 block text-xs font-semibold text-slate-700">Confirm new password</span>
-            <input
+            <PasswordInput
               autoComplete="new-password"
               className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-600/10"
               maxLength={128}
               minLength={8}
               onChange={(event) => setConfirmPassword(event.target.value)}
               required
-              type="password"
               value={confirmPassword}
             />
           </label>
